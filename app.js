@@ -38,6 +38,7 @@ main().then(()=>{
 app.set("view engine","ejs");
 app.set("views",path.join(__dirname,"views"));
 app.use(express.urlencoded({extended:true}));
+app.use(express.json());
 app.use(methodOverride("_method"));
 app.engine('ejs', ejsMate);
 app.use(express.static(path.join(__dirname, "public")));
@@ -74,6 +75,10 @@ function requireAdmin(req, res, next) {
 
     res.redirect("/login");
 }
+
+const chatRoute = require("./routes/chat");
+app.use("/chat", chatRoute);
+
 app.get("/",(req,res)=>{
     res.render("listings/home");
 })
@@ -104,6 +109,9 @@ app.get("/projects",async(req,res)=>{
     const projects=await Project.find();
     res.render("listings/projects",{projects});
 })
+app.get("/skill",async(req,res)=>{
+    res.render("listings/skill")
+})
 app.get("/admin/add",requireAdmin,(req,res)=>{
     res.render("listings/new");
 })
@@ -122,6 +130,8 @@ app.post("/admin/add",requireAdmin,upload.single("image"),async(req,res)=>{
     });
     res.redirect("/projects");
 })
+
+
 app.listen(port,()=>{
     console.log("app is running");
 })
