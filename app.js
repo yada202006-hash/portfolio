@@ -42,6 +42,7 @@ app.use(express.json());
 app.use(methodOverride("_method"));
 app.engine('ejs', ejsMate);
 app.use(express.static(path.join(__dirname, "public")));
+app.use("/images", express.static(path.join(__dirname, "images")));
 
 
 const store=MongoStore.create({
@@ -80,7 +81,7 @@ const chatRoute = require("./routes/chat");
 app.use("/chat", chatRoute);
 
 app.get("/",(req,res)=>{
-    res.render("listings/home");
+    res.render("listings/about");
 })
 app.get("/login", (req, res) => {
     res.render("listings/login", { error: null });
@@ -110,11 +111,15 @@ app.get("/projects",async(req,res)=>{
     res.render("listings/projects",{projects});
 })
 app.get("/skill",async(req,res)=>{
-    res.render("listings/skill")
+    res.render("listings/home")
+})
+app.get("/about",async(req,res)=>{
+    res.render("listings/about")
 })
 app.get("/admin/add",requireAdmin,(req,res)=>{
     res.render("listings/new");
 })
+
 app.post("/admin/add",requireAdmin,upload.single("image"),async(req,res)=>{
     const tags = (req.body.tags || "")
         .split(",")

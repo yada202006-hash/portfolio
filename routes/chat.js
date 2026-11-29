@@ -34,7 +34,7 @@ router.post("/",async(req,res)=>{
     }catch(err){
         console.error("chat route error",err);
         res.status(502).json({
-            error: "AI assistant is temporarily unavailable."
+            error: err
         });
 
     }

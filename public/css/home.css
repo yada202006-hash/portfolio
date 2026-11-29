@@ -30,6 +30,10 @@
             margin-bottom: 18px;
         }
 
+        .hero > p {
+            margin: 0;
+        }
+
         .btn-projects {
             background-color: #e0a08f;
             color: #f2efe8;
